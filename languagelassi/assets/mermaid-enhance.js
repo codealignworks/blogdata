@@ -31,6 +31,8 @@ if (!window.__llMermaid) {
 .ll-mm{position:relative;margin:1.5em 0;background:#1e293b;border:1px solid #334155;border-radius:10px}
 .ll-mm-scroll{overflow-x:auto;padding:16px;text-align:center;-webkit-overflow-scrolling:touch}
 .ll-mm-scroll svg{height:auto;display:inline-block}
+pre.mermaid,pre.mermaid *,.ll-mm *,.ll-mm-ov *{letter-spacing:normal!important;word-spacing:normal!important;text-transform:none!important}
+pre.mermaid foreignObject p,pre.mermaid foreignObject div{margin:0!important;padding:0!important}
 .ll-mm svg text,.ll-mm-ov svg text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ll-mm pre.mermaid{margin:0;background:none!important;border:0!important;padding:0!important;color:inherit}
 .ll-mm-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid #334155;font:13px system-ui,sans-serif;color:#94a3b8}
