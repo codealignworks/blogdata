@@ -3,7 +3,7 @@ import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.mi
 if (!window.__llMermaid) {
   window.__llMermaid = 1;
   mermaid.initialize({
-    startOnLoad: false, securityLevel: "strict", theme: "base",
+    startOnLoad: false, securityLevel: "strict", theme: "base", htmlLabels: false,
     themeVariables: {
       darkMode: true, background: "#1e293b", fontSize: "16px",
       fontFamily: "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
@@ -23,7 +23,7 @@ if (!window.__llMermaid) {
       pie1: "#38bdf8", pie2: "#a78bfa", pie3: "#34d399", pie4: "#f59e0b", pie5: "#f472b6", pie6: "#fb7185",
       pieTitleTextColor: "#f1f5f9", pieSectionTextColor: "#0f172a", pieLegendTextColor: "#e2e8f0", pieStrokeColor: "#1e293b"
     },
-    flowchart: { useMaxWidth: false, htmlLabels: true }, sequence: { useMaxWidth: false },
+    flowchart: { useMaxWidth: false, htmlLabels: false, wrappingWidth: 220 }, sequence: { useMaxWidth: false },
     state: { useMaxWidth: false }, class: { useMaxWidth: false }, er: { useMaxWidth: false }
   });
   const css = document.createElement("style");
@@ -31,10 +31,11 @@ if (!window.__llMermaid) {
 .ll-mm{position:relative;margin:1.5em 0;background:#1e293b;border:1px solid #334155;border-radius:10px}
 .ll-mm-scroll{overflow-x:auto;padding:16px;text-align:center;-webkit-overflow-scrolling:touch}
 .ll-mm-scroll svg{height:auto;display:inline-block}
+.ll-mm svg text,.ll-mm-ov svg text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ll-mm pre.mermaid{margin:0;background:none!important;border:0!important;padding:0!important;color:inherit}
 .ll-mm-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid #334155;font:13px system-ui,sans-serif;color:#94a3b8}
-.ll-mm-btn{background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:4px 10px;cursor:pointer;font:13px system-ui,sans-serif}
-.ll-mm-btn:hover{border-color:#38bdf8;color:#38bdf8}
+.ll-mm .ll-mm-btn,.ll-mm-ov .ll-mm-btn{background:#0f172a!important;color:#e2e8f0!important;border:1px solid #475569!important;border-radius:6px!important;padding:4px 10px!important;margin:0!important;cursor:pointer;font:13px/1.4 system-ui,sans-serif!important;box-shadow:none!important;min-height:0!important;width:auto!important}
+.ll-mm .ll-mm-btn:hover,.ll-mm-ov .ll-mm-btn:hover{border-color:#38bdf8!important;color:#38bdf8!important}
 .ll-mm-ov{position:fixed;inset:0;z-index:99999;background:#0b1222;display:flex;flex-direction:column}
 .ll-mm-ov-bar{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-bottom:1px solid #334155}
 .ll-mm-ov-stage{flex:1;min-height:0}
