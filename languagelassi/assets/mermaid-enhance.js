@@ -2,7 +2,7 @@
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 if (!window.__llMermaid) {
   window.__llMermaid = 1;
-  mermaid.initialize({
+  const CFG = {
     startOnLoad: false, securityLevel: "strict", theme: "base", htmlLabels: false,
     themeVariables: {
       darkMode: true, background: "#1e293b", fontSize: "16px",
@@ -25,7 +25,12 @@ if (!window.__llMermaid) {
     },
     flowchart: { useMaxWidth: false, htmlLabels: false, wrappingWidth: 220 }, sequence: { useMaxWidth: false },
     state: { useMaxWidth: false }, class: { useMaxWidth: false }, er: { useMaxWidth: false }
-  });
+  };
+  mermaid.initialize(CFG);
+  // Claim every diagram now (before any other Mermaid loader on the page, e.g. one in the blog theme with
+  // startOnLoad) so nothing else renders them with different settings. Keep the source for our own render.
+  const claimed = [...document.querySelectorAll("pre.mermaid:not([data-processed])")].map(pre => {
+    pre.dataset.llSrc = pre.textContent; pre.setAttribute("data-processed", "true"); return pre; });
   const css = document.createElement("style");
   css.textContent = `
 .ll-mm{position:relative;margin:1.5em 0;background:#1e293b;border:1px solid #334155;border-radius:10px}
@@ -100,10 +105,17 @@ pre.mermaid foreignObject p,pre.mermaid foreignObject div{margin:0!important;pad
   };
 
   const run = async () => {
-    const nodes = [...document.querySelectorAll("pre.mermaid:not([data-processed])")];
-    if (!nodes.length) return;
-    await mermaid.run({ nodes });
-    nodes.forEach(enhance);
+    const nodes = claimed.concat([...document.querySelectorAll("pre.mermaid:not([data-processed])")].map(pre => {
+      pre.dataset.llSrc = pre.textContent; pre.setAttribute("data-processed", "true"); return pre; }));
+    let n = 0;
+    for (const pre of nodes) {
+      mermaid.initialize(CFG);  // another loader may have changed the shared config
+      try {
+        const { svg, bindFunctions } = await mermaid.render("llmm" + (n++) + Date.now(), pre.dataset.llSrc);
+        pre.innerHTML = svg; bindFunctions && bindFunctions(pre);
+        enhance(pre);
+      } catch (e) { console.warn("mermaid render failed", e); }
+    }
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run();
 }
